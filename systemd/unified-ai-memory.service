@@ -1,0 +1,20 @@
+[Unit]
+Description=Unified AI Memory - File watcher and indexer
+After=network.target qdrant.service
+
+[Service]
+Type=simple
+# Adjust WorkingDirectory and ExecStart if you cloned the repo elsewhere.
+WorkingDirectory=%h/unified-ai-memory
+ExecStart=%h/unified-ai-memory/.venv/bin/python -m src.main
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Resource limits
+Nice=10
+CPUQuota=50%
+
+[Install]
+WantedBy=default.target

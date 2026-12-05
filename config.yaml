@@ -1,0 +1,56 @@
+qdrant:
+  url: "http://localhost:6333"
+  collection: "unified-memory"
+
+embedding:
+  model: "all-MiniLM-L6-v2"
+  batch_size: 32
+  chunk_size: 500
+  chunk_overlap: 50
+
+sources:
+  claude-code:
+    enabled: true
+    paths:
+      - "~/.claude/projects/*/*.jsonl"
+    
+  opencode:
+    enabled: true
+    paths:
+      - "~/.local/share/opencode/storage/message/*/*.json"
+      - "~/.local/share/opencode/storage/part/*/*.json"
+    
+  cursor:
+    enabled: true
+    paths:
+      - "~/.cursor/projects/*/agent-transcripts/*.json"
+      - "~/.config/Cursor/User/workspaceStorage/*/state.vscdb"
+      - "~/.config/Cursor/User/globalStorage/state.vscdb"
+    
+  cc-mirror:
+    enabled: true
+    paths:
+      - "~/.cc-mirror/*/config/projects/*/*.jsonl"
+    
+  clawdbot:
+    enabled: true
+    paths:
+      - "~/.clawdbot/agents/main/sessions/*.jsonl"
+  
+  antigravity:
+    enabled: true
+    paths:
+      - "~/.gemini/antigravity/brain/*/task.md"
+      - "~/.gemini/antigravity/brain/*/walkthrough.md"
+      - "~/.gemini/antigravity/brain/*/implementation_plan.md"
+
+search:
+  default_limit: 5
+  default_threshold: 0.3
+
+state:
+  file: "~/.local/state/unified-ai-memory/indexed.json"
+
+logging:
+  level: "INFO"
+  file: "~/.local/state/unified-ai-memory/indexer.log"
